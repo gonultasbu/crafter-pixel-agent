@@ -106,6 +106,13 @@ pip install "git+https://github.com/danijar/crafter@e04542a"
 python pixel_agent/evaluate.py --start 900000 --episodes 100 --groups 5
 ```
 
+On Windows, turn on Python's UTF-8 mode before installing. Otherwise Crafter's
+`setup.py` fails with a `UnicodeDecodeError`:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+```
+
 Use `--workers` to set the number of parallel processes and `--out` to save
 every episode to a file.
 
